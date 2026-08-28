@@ -1,0 +1,6 @@
+injected skew (flag)          : -2ms on writer B
+observed skew (from records)  : 3ms
+median inter-event gap        : 16ms
+
+The skew did not beat the gap, so the wall-clock replay had no reason
+to invert and its passing says nothing about clock skew.

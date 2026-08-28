@@ -1,0 +1,29 @@
+ordering: sort by the hybrid logical clock (l, c)
+  Kulkarni, Demirbas, Madappa, Avva & Leone, OPODIS 2014, Algorithm 1
+
+causal edges                          : 15
+violations under (l, c)               : 8
+edges strictly after their cause      : 7 of 15
+edges ordered by the COUNTER alone    : 8 of 15
+violations if the reader ignores c    : 8
+
+  a1 -> b1  strictly_after=false  same_physical_component=true
+  b1 -> a2  strictly_after=true  same_physical_component=false
+  a2 -> b2  strictly_after=false  same_physical_component=true
+  b2 -> a3  strictly_after=true  same_physical_component=false
+  a3 -> b3  strictly_after=false  same_physical_component=true
+  b3 -> a4  strictly_after=true  same_physical_component=false
+  a4 -> b4  strictly_after=false  same_physical_component=true
+  b4 -> a5  strictly_after=true  same_physical_component=false
+  a5 -> b5  strictly_after=false  same_physical_component=true
+  b5 -> a6  strictly_after=true  same_physical_component=false
+  a6 -> b6  strictly_after=false  same_physical_component=true
+  b6 -> a7  strictly_after=true  same_physical_component=false
+  a7 -> b7  strictly_after=false  same_physical_component=true
+  b7 -> a8  strictly_after=true  same_physical_component=false
+  a8 -> b8  strictly_after=false  same_physical_component=true
+
+variant: no-counter -- l is still max'd forward, c is pinned to 0.
+wall-clock replay violations : 8
+HLC replay violations        : 8
+edges strictly after cause   : 7 of 15

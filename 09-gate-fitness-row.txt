@@ -1,0 +1,3 @@
+--- the repo as committed: the clock arrives as a parameter
+fitness-functions      PASS fitness suite green in internal/architecture; wall-clock allowlist entries: 0
+exit 0

@@ -1,0 +1,21 @@
+cs-replay exit 3 -- it REFUSED to render a verdict.
+ZERO causal edges: every ordering above reports 0 violations because there was nothing to violate
+
+{
+  "events": 16,
+  "causal_edges": 0,
+  "orderings": [
+    {
+      "ordering": "wall",
+      "violation_count": 0
+    },
+    {
+      "ordering": "hlc",
+      "violation_count": 0
+    },
+    {
+      "ordering": "hlc-no-counter",
+      "violation_count": 0
+    }
+  ]
+}

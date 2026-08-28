@@ -1,0 +1,27 @@
+ordering: sort by the writer's own wall-clock timestamp
+violations: 8 of 15 causal edges
+
+  b1 [pos 0] wall=1787884812176   was read BEFORE its cause
+  a1  [pos 8] wall=1787884814559   by 2383ms
+
+  b2 [pos 1] wall=1787884812200   was read BEFORE its cause
+  a2  [pos 9] wall=1787884815193   by 2993ms
+
+  b3 [pos 2] wall=1787884812223   was read BEFORE its cause
+  a3  [pos 10] wall=1787884815216   by 2993ms
+
+  b4 [pos 3] wall=1787884812247   was read BEFORE its cause
+  a4  [pos 11] wall=1787884815240   by 2993ms
+
+  b5 [pos 4] wall=1787884812269   was read BEFORE its cause
+  a5  [pos 12] wall=1787884815262   by 2993ms
+
+  b6 [pos 5] wall=1787884812291   was read BEFORE its cause
+  a6  [pos 13] wall=1787884815284   by 2993ms
+
+  b7 [pos 6] wall=1787884812314   was read BEFORE its cause
+  a7  [pos 14] wall=1787884815308   by 2994ms
+
+  b8 [pos 7] wall=1787884812338   was read BEFORE its cause
+  a8  [pos 15] wall=1787884815331   by 2993ms
+

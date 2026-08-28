@@ -1,0 +1,339 @@
+{
+  "events": 16,
+  "causal_edges": 15,
+  "writers": {
+    "a": 8,
+    "b": 8
+  },
+  "arrival_order": [
+    "a1",
+    "b1",
+    "a2",
+    "b2",
+    "a3",
+    "b3",
+    "a4",
+    "b4",
+    "a5",
+    "b5",
+    "a6",
+    "b6",
+    "a7",
+    "b7",
+    "a8",
+    "b8"
+  ],
+  "median_inter_event_gap_ms": 15,
+  "observed_wall_skew_ms": 3001,
+  "orderings": [
+    {
+      "ordering": "wall",
+      "order": [
+        "b1",
+        "b2",
+        "b3",
+        "b4",
+        "b5",
+        "b6",
+        "b7",
+        "b8",
+        "a1",
+        "a2",
+        "a3",
+        "a4",
+        "a5",
+        "a6",
+        "a7",
+        "a8"
+      ],
+      "violations": [
+        {
+          "effect_id": "b1",
+          "effect_pos": 0,
+          "cause_id": "a1",
+          "cause_pos": 8,
+          "effect_stamp": "wall=1787884812176",
+          "cause_stamp": "wall=1787884814559",
+          "skew_ms": 2383
+        },
+        {
+          "effect_id": "b2",
+          "effect_pos": 1,
+          "cause_id": "a2",
+          "cause_pos": 9,
+          "effect_stamp": "wall=1787884812200",
+          "cause_stamp": "wall=1787884815193",
+          "skew_ms": 2993
+        },
+        {
+          "effect_id": "b3",
+          "effect_pos": 2,
+          "cause_id": "a3",
+          "cause_pos": 10,
+          "effect_stamp": "wall=1787884812223",
+          "cause_stamp": "wall=1787884815216",
+          "skew_ms": 2993
+        },
+        {
+          "effect_id": "b4",
+          "effect_pos": 3,
+          "cause_id": "a4",
+          "cause_pos": 11,
+          "effect_stamp": "wall=1787884812247",
+          "cause_stamp": "wall=1787884815240",
+          "skew_ms": 2993
+        },
+        {
+          "effect_id": "b5",
+          "effect_pos": 4,
+          "cause_id": "a5",
+          "cause_pos": 12,
+          "effect_stamp": "wall=1787884812269",
+          "cause_stamp": "wall=1787884815262",
+          "skew_ms": 2993
+        },
+        {
+          "effect_id": "b6",
+          "effect_pos": 5,
+          "cause_id": "a6",
+          "cause_pos": 13,
+          "effect_stamp": "wall=1787884812291",
+          "cause_stamp": "wall=1787884815284",
+          "skew_ms": 2993
+        },
+        {
+          "effect_id": "b7",
+          "effect_pos": 6,
+          "cause_id": "a7",
+          "cause_pos": 14,
+          "effect_stamp": "wall=1787884812314",
+          "cause_stamp": "wall=1787884815308",
+          "skew_ms": 2994
+        },
+        {
+          "effect_id": "b8",
+          "effect_pos": 7,
+          "cause_id": "a8",
+          "cause_pos": 15,
+          "effect_stamp": "wall=1787884812338",
+          "cause_stamp": "wall=1787884815331",
+          "skew_ms": 2993
+        }
+      ],
+      "violation_count": 8
+    },
+    {
+      "ordering": "hlc",
+      "order": [
+        "a1",
+        "b1",
+        "a2",
+        "b2",
+        "a3",
+        "b3",
+        "a4",
+        "b4",
+        "a5",
+        "b5",
+        "a6",
+        "b6",
+        "a7",
+        "b7",
+        "a8",
+        "b8"
+      ],
+      "violations": null,
+      "violation_count": 0
+    },
+    {
+      "ordering": "hlc-no-counter",
+      "order": [
+        "b1",
+        "a1",
+        "b2",
+        "a2",
+        "b3",
+        "a3",
+        "b4",
+        "a4",
+        "b5",
+        "a5",
+        "b6",
+        "a6",
+        "b7",
+        "a7",
+        "b8",
+        "a8"
+      ],
+      "violations": [
+        {
+          "effect_id": "b1",
+          "effect_pos": 0,
+          "cause_id": "a1",
+          "cause_pos": 1,
+          "effect_stamp": "l=1787884814559 wall=1787884812176",
+          "cause_stamp": "l=1787884814559 wall=1787884814559",
+          "skew_ms": 2383
+        },
+        {
+          "effect_id": "b2",
+          "effect_pos": 2,
+          "cause_id": "a2",
+          "cause_pos": 3,
+          "effect_stamp": "l=1787884815193 wall=1787884812200",
+          "cause_stamp": "l=1787884815193 wall=1787884815193",
+          "skew_ms": 2993
+        },
+        {
+          "effect_id": "b3",
+          "effect_pos": 4,
+          "cause_id": "a3",
+          "cause_pos": 5,
+          "effect_stamp": "l=1787884815216 wall=1787884812223",
+          "cause_stamp": "l=1787884815216 wall=1787884815216",
+          "skew_ms": 2993
+        },
+        {
+          "effect_id": "b4",
+          "effect_pos": 6,
+          "cause_id": "a4",
+          "cause_pos": 7,
+          "effect_stamp": "l=1787884815240 wall=1787884812247",
+          "cause_stamp": "l=1787884815240 wall=1787884815240",
+          "skew_ms": 2993
+        },
+        {
+          "effect_id": "b5",
+          "effect_pos": 8,
+          "cause_id": "a5",
+          "cause_pos": 9,
+          "effect_stamp": "l=1787884815262 wall=1787884812269",
+          "cause_stamp": "l=1787884815262 wall=1787884815262",
+          "skew_ms": 2993
+        },
+        {
+          "effect_id": "b6",
+          "effect_pos": 10,
+          "cause_id": "a6",
+          "cause_pos": 11,
+          "effect_stamp": "l=1787884815284 wall=1787884812291",
+          "cause_stamp": "l=1787884815284 wall=1787884815284",
+          "skew_ms": 2993
+        },
+        {
+          "effect_id": "b7",
+          "effect_pos": 12,
+          "cause_id": "a7",
+          "cause_pos": 13,
+          "effect_stamp": "l=1787884815308 wall=1787884812314",
+          "cause_stamp": "l=1787884815308 wall=1787884815308",
+          "skew_ms": 2994
+        },
+        {
+          "effect_id": "b8",
+          "effect_pos": 14,
+          "cause_id": "a8",
+          "cause_pos": 15,
+          "effect_stamp": "l=1787884815331 wall=1787884812338",
+          "cause_stamp": "l=1787884815331 wall=1787884815331",
+          "skew_ms": 2993
+        }
+      ],
+      "violation_count": 8
+    }
+  ],
+  "edge_checks": [
+    {
+      "effect_id": "b1",
+      "cause_id": "a1",
+      "strictly_after": true,
+      "same_physical": true
+    },
+    {
+      "effect_id": "a2",
+      "cause_id": "b1",
+      "strictly_after": true,
+      "same_physical": false
+    },
+    {
+      "effect_id": "b2",
+      "cause_id": "a2",
+      "strictly_after": true,
+      "same_physical": true
+    },
+    {
+      "effect_id": "a3",
+      "cause_id": "b2",
+      "strictly_after": true,
+      "same_physical": false
+    },
+    {
+      "effect_id": "b3",
+      "cause_id": "a3",
+      "strictly_after": true,
+      "same_physical": true
+    },
+    {
+      "effect_id": "a4",
+      "cause_id": "b3",
+      "strictly_after": true,
+      "same_physical": false
+    },
+    {
+      "effect_id": "b4",
+      "cause_id": "a4",
+      "strictly_after": true,
+      "same_physical": true
+    },
+    {
+      "effect_id": "a5",
+      "cause_id": "b4",
+      "strictly_after": true,
+      "same_physical": false
+    },
+    {
+      "effect_id": "b5",
+      "cause_id": "a5",
+      "strictly_after": true,
+      "same_physical": true
+    },
+    {
+      "effect_id": "a6",
+      "cause_id": "b5",
+      "strictly_after": true,
+      "same_physical": false
+    },
+    {
+      "effect_id": "b6",
+      "cause_id": "a6",
+      "strictly_after": true,
+      "same_physical": true
+    },
+    {
+      "effect_id": "a7",
+      "cause_id": "b6",
+      "strictly_after": true,
+      "same_physical": false
+    },
+    {
+      "effect_id": "b7",
+      "cause_id": "a7",
+      "strictly_after": true,
+      "same_physical": true
+    },
+    {
+      "effect_id": "a8",
+      "cause_id": "b7",
+      "strictly_after": true,
+      "same_physical": false
+    },
+    {
+      "effect_id": "b8",
+      "cause_id": "a8",
+      "strictly_after": true,
+      "same_physical": true
+    }
+  ],
+  "edges_strictly_after_cause": 15,
+  "edges_ordered_by_counter_alone": 8
+}

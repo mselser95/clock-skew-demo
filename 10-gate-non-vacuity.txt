@@ -1,0 +1,17 @@
+MUTATION 1 -- internal/domain calls the wall clock directly
+fitness-functions      FAIL fitness suite in internal/architecture is RED
+      boundaries_test.go:102: /Users/matiasselser/dev/personal/clock-skew-demo/internal/domain/zz_mutation.go calls time.Now directly; the core must not read the wall clock
+
+MUTATION 2 -- internal/domain emptied; the fitness function unchanged
+fitness-functions      FAIL fitness suite in internal/architecture is RED
+      boundaries_test.go:41: scanned 0 non-test .go files under /Users/matiasselser/dev/personal/clock-skew-demo/work/mutant-empty-core/internal/domain: this fitness function checked NOTHING, which is not the same as finding nothing
+
+MUTATION 3 -- the SAME empty core, with prod-new/template's version of
+              assertTextBanned (this repo's scanned-count guard removed)
+fitness-functions      PASS fitness suite green in internal/architecture; wall-clock allowlist entries: 0
+
+exit codes, measured without a pipe:
+  clean repo                            : 0
+  mutation 1 (core reads the clock)     : 1
+  mutation 2 (core emptied, guard on)   : 1
+  mutation 3 (core emptied, guard off)  : 0

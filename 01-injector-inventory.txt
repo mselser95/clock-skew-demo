@@ -1,0 +1,50 @@
+candidate 1: a per-container clock (time namespaces / CAP_SYS_TIME)
+
+  two CONCURRENT containers:
+    cs-nstest-1  time=time:[4026531834]  pid=pid:[4026535008]
+    cs-nstest-2  time=time:[4026531834]  pid=pid:[4026535143]
+
+  date -s without CAP_SYS_TIME : exit 1
+  its output                   : date: cannot set date: Operation not permitted Tue Jan  1 00:00:00 UTC 2030
+    (note what it printed: the refusal AND the date it would have set.
+     Reading the output instead of the exit code would have this step
+     reporting a clock change that did not happen.)
+
+  -> different PID namespaces, IDENTICAL time namespace.
+     The pid line is the control: it proves the comparison can tell two
+     namespaces apart, so the identical time namespace is a finding and
+     not an artefact of reading the same container twice.
+     There is ONE clock behind every container on this host. Setting it
+     with CAP_SYS_TIME would skew every other container on the machine.
+     UNAVAILABLE, and refusing to use it is a safety decision, not a
+     packaging one.
+
+candidate 2: libfaketime (libfaketime-0.9.10-r3), LD_PRELOAD
+
+  date            (libc program)            : +3600s  under FAKETIME=+3600s
+  cs-nowprobe     (Go, static)              : +2ms
+    /lib/ld-musl-aarch64.so.1: /usr/local/bin/cs-nowprobe: Not a valid dynamic program
+  cs-nowprobe-dyn (Go, -linkmode=external)  : +2ms
+    	libc.musl-aarch64.so.1 => /lib/ld-musl-aarch64.so.1 (0xffffa1930000)
+
+  -> date moved by an hour. The Go binary moved by 2ms, which is
+     the time the two invocations took, i.e. NOT AT ALL -- and the
+     dynamic build is the control that makes this a statement about Go
+     rather than about the linker: ldd resolves it against musl, so
+     LD_PRELOAD IS consulted, and the clock still does not move. The Go
+     runtime reads the clock through the vDSO directly and never calls
+     libc, so there is no symbol for an LD_PRELOAD shim to interpose.
+     UNAVAILABLE for this demo's writers, which are Go.
+
+MECHANISM ACTUALLY USED: an offset injected at the writer's CLOCK PORT.
+
+  Each writer takes --offset-ms and adds it to its single clock read, in
+  cmd/writer's nowMS(). internal/domain -- the HLC itself and the replay
+  ordering -- receives an int64 and has no idea a clock exists.
+
+  This is not a consolation prize. Both mechanisms above failed for the
+  same underlying reason: the clock a process reads is not addressable
+  from outside the process on this stack. The only place left to inject
+  is the seam the code itself provides -- which is the rule this demo
+  exists to argue for. A core that called the clock directly would have
+  no seam, and this experiment could not be run against it at all.

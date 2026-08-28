@@ -1,0 +1,5 @@
+observed_uncertainty_ms=3001
+truetime_commit_wait_ms=6002
+hlc_overhead=one 64-bit counter per event
+note=the uncertainty here is injected and therefore known; bounding it is
+     TrueTime's problem and is NOT demonstrated by this demo

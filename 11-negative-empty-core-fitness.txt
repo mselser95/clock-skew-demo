@@ -1,0 +1,4 @@
+the core: emptied (internal/domain has no non-test .go files)
+the fitness function: prod-new/template's assertTextBanned, verbatim
+fitness-functions      PASS fitness suite green in internal/architecture; wall-clock allowlist entries: 0
+exit 0
